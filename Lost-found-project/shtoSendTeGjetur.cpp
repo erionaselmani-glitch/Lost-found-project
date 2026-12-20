@@ -40,7 +40,7 @@ void shtoSendTeGjetur()
 
 int main()
 {
-    int zgjedhja;
+    int zgjedhjaa;
 
     do
     {
@@ -49,10 +49,10 @@ int main()
         cout << "0. Dil nga programi\n";
 
         cout << "Zgjedhni opsionin: ";
-        cin >> zgjedhja;
+        cin >> zgjedhjaa;
         cin.ignore();
 
-        switch (zgjedhja)
+        switch (zgjedhjaa)
         {
             case 1:
                 shtoSendTeGjetur();
@@ -66,7 +66,7 @@ int main()
                 cout << "\nZgjedhje e gabuar!\n";
         }
 
-    } while (zgjedhja != 0);
+    } while (zgjedhjaa != 0);
 
     return 0;
 }
