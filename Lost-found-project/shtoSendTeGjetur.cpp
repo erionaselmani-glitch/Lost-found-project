@@ -1,72 +1,38 @@
 
-
 #include <iostream>
 #include <string>
 using namespace std;
 
 const int MAX = 100;
 
-string emriSendit[MAX];
-string kategoria[MAX];
-string lokacioni[MAX];
-
-int numriSendeve = 0;
-
 // Funksioni per shtimin e sendit te gjetur
-void shtoSendTeGjetur()
+void ShtoSendTeGjetur(string sendet[][5], int &numri)
 {
-    if (numriSendeve < MAX)
+    if (numri < MAX)
     {
         cout << "\n===== SHTO SEND TE GJETUR =====\n";
 
-        cout << "Shkruaj emrin e sendit: ";
-        getline(cin, emriSendit[numriSendeve]);
+        cout << "Emri i sendit: ";
+        getline(cin, sendet[numri][0]);
 
-        cout << "Shkruaj kategorine e sendit: ";
-        getline(cin, kategoria[numriSendeve]);
+        cout << "Ngjyra e sendit: ";
+        getline(cin, sendet[numri][1]);
 
-        cout << "Shkruaj lokacionin ku eshte gjetur: ";
-        getline(cin, lokacioni[numriSendeve]);
+        cout << "Lokacioni ku u gjet: ";
+        getline(cin, sendet[numri][2]);
 
-        numriSendeve++;
+        cout << "Data kur u gjet: ";
+        getline(cin, sendet[numri][3]);
+
+        cout << "Kontakti: ";
+        getline(cin, sendet[numri][4]);
+
+        numri++;
 
         cout << "\nSendi u shtua me sukses!\n";
     }
     else
     {
-        cout << "\nNuk ka vend per sende te reja!\n";
+        cout << "Nuk ka vend per sende te reja!\n";
     }
-}
-
-int main()
-{
-    int zgjedhjaa;
-
-    do
-    {
-        cout << "\n===== LOST AND FOUND =====\n";
-        cout << "1. Shto send te gjetur\n";
-        cout << "0. Dil nga programi\n";
-
-        cout << "Zgjedhni opsionin: ";
-        cin >> zgjedhjaa;
-        cin.ignore();
-
-        switch (zgjedhjaa)
-        {
-            case 1:
-                shtoSendTeGjetur();
-                break;
-
-            case 0:
-                cout << "\nProgrami u mbyll!\n";
-                break;
-
-            default:
-                cout << "\nZgjedhje e gabuar!\n";
-        }
-
-    } while (zgjedhjaa != 0);
-
-    return 0;
 }
