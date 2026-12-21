@@ -3,7 +3,7 @@
 // Funksioni per shtimin e sendeve te humbura
 void ShtoSendTeHumbur(string sendet[][NR_FUSHAVE], int& numri) {
 
-    cout << "\n===== SHTO SEND TE HUMBUR =====" << endl;
+    cout << "\n SHTO SEND TE HUMBUR " << endl;
 
     cout << "Emri i sendit: ";
     getline(cin >> ws, sendet[numri][EMRI]);
