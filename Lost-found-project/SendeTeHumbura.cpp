@@ -1,26 +1,37 @@
+#include <iostream>
+#include <string>
+using namespace std;
 #include "Sendet.h"
+
+const int MAX_SENDE = 100;
+enum Fushat { EMRI, NGJYRA, LOKACIONI, DATA, KONTAKTI, NR_FUSHAVE };
 
 // Funksioni per shtimin e sendeve te humbura
 void ShtoSendTeHumbur(string sendet[][NR_FUSHAVE], int& numri) {
 
-    cout << "\n SHTO SEND TE HUMBUR " << endl;
+    if (numri >= MAX_SENDE) {
+        cout << "Lista eshte plot!" << endl;
+        return;
+    }
+
+    cout << "Shto send te humbur:" << endl;
 
     cout << "Emri i sendit: ";
     getline(cin >> ws, sendet[numri][EMRI]);
 
     cout << "Ngjyra/Kategoria: ";
-    getline(cin, sendet[numri][NGJYRA]);
+    getline(cin >> ws, sendet[numri][NGJYRA]);
 
     cout << "Lokacioni ku eshte humbur: ";
-    getline(cin, sendet[numri][LOKACIONI]);
+    getline(cin >> ws, sendet[numri][LOKACIONI]);
 
     cout << "Data e humbjes: ";
-    getline(cin, sendet[numri][DATA]);
+    getline(cin >> ws, sendet[numri][DATA]);
 
     cout << "Kontakti yt: ";
-    getline(cin, sendet[numri][KONTAKTI]);
+    getline(cin >> ws, sendet[numri][KONTAKTI]);
 
     numri++;
 
-    cout << "\nSendi u regjistrua me sukses!" << endl;
+    cout << "Sendi u regjistrua me sukses!" << endl;
 }
